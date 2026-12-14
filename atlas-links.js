@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands|trades|pokemon|mtg|vg|comic" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -19,7 +19,7 @@
     health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"],
     food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"],
     sports: ["https://world-sports-atlas.vercel.app/", "🏆", "World Sports Atlas", "Sports, events, clubs, leagues and athletes"],
-    tech: ["https://world-comic-book-atlas.vercel.app/", "💻", "World Comic Book Atlas", "Software, devices, inventions, AI and the people of tech"],
+    tech: ["https://world-tech-atlas.vercel.app/", "💻", "World Tech Atlas", "Software, devices, inventions, AI and the people of tech"],
     fashion: ["https://world-fashion-atlas.vercel.app/", "👗", "World Fashion Atlas", "Clothes, styles, fashion houses, designers and models"],
     politics: ["https://world-politics-atlas.vercel.app/", "🏛️", "World Politics Atlas", "Governments, parties, elections, movements and leaders"],
     games: ["https://world-games-atlas.vercel.app/", "🎮", "World Games Atlas", "Board games, video games, toys, puzzles and players"],
@@ -29,7 +29,8 @@
     trades: ["https://world-trades-atlas.vercel.app/", "🔨", "World Trades Atlas", "Plumbing, carpentry, tools, materials and knots"],
     pokemon: ["https://world-pokemon-card-atlas.vercel.app/", "🎴", "World Pokémon Card Atlas", "Every Pokémon card, set and card artist (unofficial)"],
     mtg: ["https://world-magic-card-atlas.vercel.app/", "🧙", "World Magic Card Atlas", "Every Magic: The Gathering card, commander and set, with strategy guides (unofficial)"],
-    vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"]
+    vg: ["https://world-video-game-atlas.vercel.app/", "🕹️", "World Video Game Atlas", "Video games, consoles, characters and studios"],
+    comic: ["https://world-comic-book-atlas.vercel.app/", "🦸", "World Comic Book Atlas", "Superheroes, powers, comics and creators"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -218,7 +219,7 @@
     "card:bridge": [["know", K("country"), "Countries", "Where the champions come from"]],
     "card:magician": [["myth", K("occultist"), "Occultists", "Magic as belief rather than as a show"], ["media", K("film"), "Movies", "Films about magicians"]],
     "card:hands": [["media", K("gamedesigner"), "Game designers", "The people who invent games"], ["know", K("scientist"), "Scientists", "The mathematicians who worked out probability"]],
-    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "storage:index": [["tech", "index.html", "World Comic Book Atlas", "Software, devices, inventions and AI"], ["media", K("videogame"), "Video games", "The games that fill our drives"], ["media", K("film"), "Movies", "What a terabyte of films looks like"], ["arch", K("office"), "Office buildings", "Where many data centres sit"]],
+    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "storage:index": [["tech", "index.html", "World Tech Atlas", "Software, devices, inventions and AI"], ["media", K("videogame"), "Video games", "The games that fill our drives"], ["media", K("film"), "Movies", "What a terabyte of films looks like"], ["arch", K("office"), "Office buildings", "Where many data centres sit"]],
     "storage:media": [["media", K("film"), "Movies", "Films that came on VHS, DVD and Blu-ray"], ["media", K("album"), "Albums", "Music on vinyl, cassette and CD"]],
     "storage:disc": [["media", K("album"), "Albums", "The first CDs held music"], ["media", K("film"), "Movies", "DVD and Blu-ray releases"]],
     "storage:memory": [["geo", K("mineral"), "Minerals", "Silicon and the minerals in every chip"], ["know", K("scientist"), "Scientists", "The physicists behind memory chips"]],
