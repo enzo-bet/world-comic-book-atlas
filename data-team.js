@@ -1,0 +1,32 @@
+// Superhero teams and groups on Wikidata (CC0) with Wikipedia articles in at least 4 languages, gathered 14 December 2026. Pictures: Wikimedia Commons.
+// [name, Wikidata id without Q, year, Commons picture, English Wikipedia title, Wikipedia languages, extra (formula, atomic number or code), number (speakers), country or region, field, publisher , created by , members , universe]
+(window.EDU = window.EDU || {})["team"] = [
+["X-Men",128452,1963,"X symbol from X-Men logo.svg","X-Men",72,"",0,"United States","superhero team|fictional organization","Marvel Comics" ,"Jack Kirby|Stan Lee" ,"Iceman|Professor X|Warren Worthington III|Banshee|Storm|Cyclops" ,"Earth-616"],
+["Teenage Mutant Ninja Turtles",1381762,0,"Teenage Mutant Ninja Turtles 2022 franchise logo.png","Teenage Mutant Ninja Turtles",68,"",0,"","fictional organization|superhero team|comic book series","" ,"Kevin Eastman|Peter Laird" ,"Venus de Milo|Leonardo|Donatello|Michelangelo|Raphael" ,"Teenage Mutant Ninja Turtles universe"],
+["Avengers",322646,1963,"The avengers logo.png","Avengers (comics)",63,"",0,"United States","fictional organization|superhero team|group of fictional characters","Marvel Comics" ,"Jack Kirby|Stan Lee" ,"Scarlet Witch|Quicksilver|Falcon|Wasp|Doctor Strange|Namor" ,"Earth-616"],
+["Fantastic Four",152098,1961,"Fantastic Four logo.svg","Fantastic Four",61,"",0,"United States","tetrad|fictional quartet|fictional organization|superhero team","Marvel Comics" ,"Jack Kirby|Stan Lee" ,"Thing|She-Hulk|Mister Fantastic|Crystal|Luke Cage|Invisible Woman" ,"Earth-616"],
+["Justice League",735744,1960,"NYCC 2013 - Justice League (10286140175).jpg","Justice League",47,"",0,"United States","superhero team|group of fictional characters","" ,"Gardner Fox|Allan Heinberg" ,"Martian Manhunter|Blue Beetle|Zatanna|Hal Jordan|Jade|Hawkman" ,"DC Universe"],
+["Guardians of the Galaxy",2545790,2008,"","Guardians of the Galaxy (2008 team)",26,"",0,"","superhero team|group of fictional characters","Marvel Comics" ,"Dan Abnett|Andy Lanning" ,"Drax the Destroyer|Phyla-Vell|Rocket Raccoon|Adam Warlock|Nova|Bug" ,"Earth-616"],
+["Teen Titans",927354,1964,"Teen Titans - logo (English).png","Teen Titans",25,"",0,"United States","superhero team|group of fictional characters","DC Comics" ,"Bob Haney" ,"Lilith Clay|Dick Grayson|Cyborg|Jason Todd|Raven|Starfire" ,"DC Universe"],
+["Justice Society of America",1536659,1940,"","Justice Society of America",18,"",0,"United States","superhero team|group of fictional characters","" ,"Gardner Fox|Sheldon Mayer" ,"Kendra Saunders|Atom (Al Pratt)|Courtney Whitmore|Magog|Mister Terrific|Pat Dugan" ,"DC Universe"],
+["Big Hero 6",2902250,1998,"","Big Hero 6 (comics)",15,"",0,"","superhero team|group of fictional characters","Marvel Comics|IDW Publishing" ,"" ,"Silver Samurai|Honey Lemon|Hiro Hamada|Baymax|Sunfire" ,"Earth-616"],
+["Birds of Prey",2635755,1995,"","Birds of Prey (team)",15,"",0,"United States","superhero team|comic book series","DC Comics" ,"Chuck Dixon|Gary Frank|Jordan B. Gorfinkel" ,"Barbara Gordon|Black Canary|Huntress" ,""],
+["Young Avengers",897867,2005,"","Young Avengers",14,"",0,"","superhero team","Marvel Comics" ,"" ,"" ,"Earth-616"],
+["Avengers",106843272,2012,"","Avengers (Marvel Cinematic Universe)",13,"",0,"","superhero team","" ,"" ,"" ,"Marvel Cinematic Universe"],
+["Alpha Flight",281762,1979,"","Alpha Flight",11,"",0,"","fictional organization|superhero team","Marvel Comics" ,"John Byrne|Chris Claremont" ,"Sasquatch|Major Mapleleaf|Yukon Jack|Centennial" ,"Earth-616"],
+["All-Star Squadron",780667,1981,"","All-Star Squadron",9,"",0,"","superhero team|group of fictional characters","" ,"Roy Thomas|Jerry Ordway|Rich Buckler" ,"" ,"DC Universe"],
+["Outsiders",3358681,1983,"","Outsiders (comics)",9,"",0,"","superhero team|group of fictional characters","DC Comics" ,"" ,"Martian Manhunter|Grace Choi|Francine Langstrom|Dick Grayson|Metamorpho|Sebastian Faust" ,"DC Universe"],
+["Gen¹³",2716967,1993,"","Gen13",7,"",0,"","superhero team","WildStorm" ,"" ,"" ,"Wildstorm Universe"],
+["Wildcats",2095356,1994,"","Wildcats (comics)",7,"",0,"United States","superhero team|group of fictional characters","" ,"Jim Lee|Brandon Choi" ,"" ,"Wildstorm Universe"],
+["Marvel Family",1459178,0,"CaptainMarvel18.jpg","Marvel Family",7,"",0,"","superhero team|group of fictional characters","" ,"" ,"Steamboat|Shazam|Uncle Marvel|Captain Marvel|Mary Marvel|Captain Marvel Jr." ,"DC Universe"],
+["Omega Men",1502894,0,"","Omega Men",5,"",0,"","superhero team|group of fictional characters","" ,"Marv Wolfman|Joe Staton" ,"" ,"DC Universe"],
+["Imperial Guard",834240,1977,"","Imperial Guard (Marvel Comics)",5,"",0,"","fictional organization|superhero team","Marvel Comics" ,"Chris Claremont|Dave Cockrum" ,"" ,"Earth-616"],
+["Force Works",834597,0,"","Force Works",5,"",0,"","fictional organization|superhero team|group of fictional characters","" ,"Andy Lanning" ,"Scarlet Witch|Wonder Man|Julia Carpenter|Moonraker|U.S. Agent|Iron Man" ,"Earth-616"],
+["Titans East",3545037,2005,"","Titans East",4,"",0,"","superhero team|supervillain team","" ,"Geoff Johns" ,"" ,"DC Universe"],
+["Infinity, Inc.",1748105,0,"","Infinity, Inc.",4,"",0,"","superhero team|group of fictional characters","" ,"Dann Thomas" ,"" ,"DC Universe"],
+["Young All-Stars",1747473,0,"","Young All-Stars",4,"",0,"","superhero team|group of fictional characters","" ,"" ,"" ,"DC Universe"],
+["Mighty Crusaders",4552849,0,"Cover of The Mighty Crusaders no. 1.jpg","Mighty Crusaders",4,"",0,"","superhero team","" ,"Jerry Siegel" ,"" ,""],
+["Femforce",3742362,1985,"","Femforce",4,"",0,"","superhero team","" ,"" ,"" ,""],
+["Section 8",3958621,0,"","Section 8 (comics)",4,"",0,"","superhero team|group of fictional characters","" ,"" ,"" ,"DC Universe"],
+["Shadowpact",1748376,2005,"","Shadowpact",4,"",0,"","superhero team|group of fictional characters","DC Comics" ,"Bill Willingham" ,"" ,"DC Universe"]
+];

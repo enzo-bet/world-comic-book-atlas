@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superpowers: find every hero with a power · World Comic Book Atlas</title>
+<meta name="description" content="Pick a superpower, such as super speed, flight or telepathy, and see every comic character who has it, then rank them to see who is strongest or fastest.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+.cb-wrap { max-width: 1180px; margin: 0 auto; }
+.cb-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; line-height: 1.6; margin: 16px 0; }
+.cb-panel h2 { margin-top: 0; } .cb-panel h3 { margin: 18px 0 8px; } .cb-panel a { color: var(--accent); }
+.cb-note { font-size: 12.5px; color: var(--muted); text-align: center; margin: 18px auto; max-width: 820px; }
+.elink { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; color: var(--accent); }
+.lead2 { font-size: 15.5px; }
+.pw-search { display: flex; justify-content: center; margin: 4px 0 12px; } .pw-search input, .hc-pick input { width: min(460px, 92vw); padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.pw-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pw-list button, .hc-presets button, .hb-tabs button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.pw-list button small { color: var(--muted); font-weight: 700; } .pw-list button.on, .hc-presets button.on, .hb-tabs button.on { background: var(--accent); color: #1a1205; border-color: var(--accent); } .pw-list button.on small { color: #1a1205; }
+.hb-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px 0 6px; }
+.rank-list { padding-left: 26px; } .rank-list li { display: grid; grid-template-columns: 180px 1fr 32px; gap: 4px 12px; align-items: center; margin: 7px 0; }
+.rank-list small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; margin-top: -4px; }
+.rk-n { font-weight: 700; cursor: pointer; } .rk-n:hover { color: var(--accent); }
+.rk-bar, .hc-bar { height: 10px; border-radius: 6px; background: var(--surface2); overflow: hidden; display: block; } .rk-bar i, .hc-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 6px; }
+.btn { display: inline-block; border: 0; background: var(--accent); color: #1a1205; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; } .cb-panel a.btn { color: #1a1205; } .btn.ghost { background: var(--surface2); color: var(--text); }
+.hc-pick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 10px; }
+.hc-presets { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 14px; }
+.hc { --n: 2; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+.hc-row { display: grid; grid-template-columns: 150px repeat(var(--n), minmax(150px, 1fr)); gap: 12px; padding: 9px 4px; border-bottom: 1px solid var(--border-soft); align-items: start; }
+.hc-row.tot { border: 0; font-size: 16px; } .hc-l { font-weight: 700; font-size: 14px; }
+.hc-c b { font-size: 16px; } .hc-c small { display: block; color: var(--muted); font-size: 12.3px; line-height: 1.4; margin-top: 4px; }
+.hc-c.hc-best b { color: var(--accent); } .hc-c .hc-bar { margin-bottom: 4px; }
+.hc-h { text-align: center; position: relative; } .hc-h b { display: block; font-size: 16px; margin-top: 6px; } .hc-h small { color: var(--muted); }
+.hc-pic { width: 110px; height: 110px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: var(--surface2); display: grid; place-items: center; cursor: pointer; border: 3px solid var(--accent); }
+.hc-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .hc-em { font-size: 42px; }
+.hc-x { position: absolute; right: 4px; top: 0; border: 0; background: var(--surface2); color: var(--text); border-radius: 50%; width: 26px; height: 26px; cursor: pointer; }
+.hc-verdict { text-align: center; margin: 12px 0 2px; font-size: 14.5px; }
+.hb-dl dt { font-weight: 800; margin-top: 10px; } .hb-dl dd { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.ages { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.ages button { border: 1px solid var(--border); background: var(--bg2); color: var(--text); border-radius: 12px; padding: 8px 12px; font: inherit; cursor: pointer; text-align: left; } .ages button b { display: block; } .ages button small { color: var(--muted); }
+.ages button.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.age-h { margin: 22px 0 4px; font-size: 22px; } .age-p { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
+.dec-h { margin: 16px 0 10px; font-size: 16px; color: var(--accent); }
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.mv-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--bg2); font-size: 14.5px; } .mv-card h3 { margin: 2px 0 6px; font-size: 16px; } .mv-card p { margin: 0; }
+.mv-steps { padding-left: 0; list-style: none; display: grid; gap: 10px; } .mv-steps li { border-left: 4px solid var(--accent); background: var(--bg2); border-radius: 0 12px 12px 0; padding: 8px 16px; } .mv-steps h3 { margin: 4px 0; font-size: 16.5px; } .mv-steps p { margin: 0 0 4px; }
+@media (max-width: 700px) { .cb-panel { padding: 14px 12px; } .rank-list li { grid-template-columns: 120px 1fr 26px; } .hc-row { grid-template-columns: 92px repeat(var(--n), minmax(120px, 1fr)); gap: 8px; } .hc-pic { width: 76px; height: 76px; } .hb-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } .hb-tabs button { flex: none; } }
+</style>
+</head>
+
+<body data-page="powers">
+<main class="cb-wrap" data-page="powers">
+  <section class="hero" style="padding-bottom:6px"><p class="kicker">Superpowers</p><h1>Pick a power, <span class="grad">find every hero who has it</span></h1>
+  <p class="lead">Super speed, flight, telepathy, healing factor and more. Pick a power to see everyone who has it, then rank them to see who is the strongest, the fastest or the toughest.</p></section>
+  <div class="pw-search"><input id="pwq" type="search" placeholder="Search powers, e.g. speed, fire, mind…" aria-label="Search powers"></div>
+  <div id="pwlist" class="pw-list"></div>
+  <section id="pwshow" class="cb-panel" hidden></section>
+  <p class="cb-note">Powers come from Wikidata (CC0), where volunteers list each character's abilities, so some heroes may be missing a power. Ratings come from this site's <a href="compare.html">Compare</a> page: they're based on famous comic feats and are just for fun.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="comicart.js"></script>
+<script src="wikitext.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script src="heroes-data.js"></script>
+<script src="powers-data.js"></script>
+<script src="comicpages.js"></script>
+<script>
+(() => {
+  const esc = CB.esc, $ = s => document.querySelector(s);
+  const DESC = { "Super strength": "Strength far beyond any human, from lifting cars to moving planets.", "Super speed": "Moving, thinking and reacting faster than any human, from supersonic to faster than light.", "Healing factor": "Healing from wounds very quickly, sometimes from almost anything.", "Super durability": "A body much harder to hurt than a human's.", "Flight": "Flying through the air, and sometimes through space.", "Super agility and reflexes": "Balance, flexibility and reaction times beyond any athlete.", "Immortality": "Living forever, or coming back after death.", "Super endurance": "Going on for hours or days without tiring.", "Telepathy": "Reading minds and talking mind to mind.", "Invulnerability": "Being almost impossible to hurt.", "Super senses": "Sight, hearing, smell or touch far sharper than a human's.", "Telekinesis": "Moving things with the mind.", "Teleportation": "Vanishing from one place and appearing in another.", "Super longevity": "Living far longer than a normal lifespan.", "Shapeshifting": "Changing shape, often to look like someone else.", "Intangibility": "Passing through solid objects, like a ghost.", "Electrokinesis": "Creating and controlling electricity and lightning.", "Pyrokinesis": "Creating and controlling fire.", "Reality warping": "Changing reality itself just by wanting to.", "Energy manipulation": "Absorbing, shaping and firing energy.", "Magic": "Casting spells and using mystical forces.", "X-ray vision": "Seeing through walls and objects.", "Heat vision": "Firing beams of heat from the eyes.", "Precognition": "Seeing the future before it happens.", "Force field": "Making shields of energy that block attacks.", "Mind control": "Taking over other people's minds.", "Astral projection": "Sending the spirit out of the body.", "Technopathy": "Controlling machines and computers with the mind.", "Energy blasts": "Firing beams or bolts of energy.", "Freeze breath": "Blowing freezing air that turns things to ice.", "Elasticity": "Stretching the body like rubber.", "Hydrokinesis": "Controlling water.", "Cryokinesis": "Creating ice and cold.", "Weather manipulation": "Controlling storms, winds, rain and lightning.", "Magnetism manipulation": "Controlling magnetism and metal.", "Electromagnetism manipulation": "Controlling electricity and magnetism.", "Duplication": "Making copies of oneself.", "Invisibility": "Becoming unseen.", "Time travel": "Travelling to the past or future.", "Chronokinesis": "Controlling time.", "Size enhancement": "Growing to giant size.", "Size reduction": "Shrinking, sometimes to the size of an atom.", "Power mimicry or absorption": "Copying or stealing other people's powers.", "Sonic scream": "A scream powerful enough to shatter things.", "Necromancy": "Raising or controlling the dead.", "Levitation": "Floating in the air.", "Waterbreathing": "Breathing underwater.", "Photokinesis": "Controlling light.", "Phytokinesis": "Controlling plants.", "Aerokinesis": "Controlling air and wind.", "Darkness manipulation": "Controlling shadows and darkness.", "Body hopping": "Moving one's mind into other bodies.", "Probability manipulation": "Changing luck and chance." };
+  const STAT = n => /speed|teleport|flight|agility/i.test(n) ? 1 : /strength|size enhancement/i.test(n) ? 0 : /durab|invulner|healing|regener|endurance|immortal|longevity/i.test(n) ? 2 : /telepath|precog|technopath|mentality|intellig/i.test(n) ? 3 : 4;
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const H = {}; HEROES.forEach(h => H[h[0]] = h); const RQ = {}; Object.entries(HEROQ).forEach(([id, q]) => RQ[q] = H[id]);
+  function list(f) { const q = (f || "").toLowerCase(); $("#pwlist").innerHTML = POWERS.filter(p => !q || p[0].toLowerCase().includes(q) || (DESC[p[0]] || "").toLowerCase().includes(q))
+    .map(p => `<button data-p="${slug(p[0])}"><span>${p[1]}</span>${esc(p[0])}<small>${p[3].length}</small></button>`).join("") || `<p class="muted">No power matches that search.</p>`; mark(); }
+  function mark() { const s = location.hash.slice(1); document.querySelectorAll("#pwlist button").forEach(b => b.classList.toggle("on", b.dataset.p === s)); }
+  function show(s) {
+    const p = POWERS.find(x => slug(x[0]) === s), box = $("#pwshow"); mark(); if (!p) { box.hidden = true; return; }
+    const st = STAT(p[0]), chars = p[3].map(q => CB.byQ[q]).filter(Boolean).sort((a, b) => (b[1][5] || 0) - (a[1][5] || 0));
+    const rated = p[3].map(q => RQ[q]).filter(Boolean).sort((a, b) => b[5][st] - a[5][st] || a[1].localeCompare(b[1]));
+    box.hidden = false;
+    box.innerHTML = `<h2>${p[1]} ${esc(p[0])}</h2><p class="lead2">${esc(DESC[p[0]] || "")} <b>${chars.length}</b> characters in the atlas have it.</p>` +
+      (rated.length > 1 ? `<h3>🏆 Who has the most? Ranked by ${STATS[st][1]} ${STATS[st][0].toLowerCase()}</h3><ol class="rank-list">${rated.map(h => `<li><span class="rk-n" data-k="character" data-q="${HEROQ[h[0]]}">${esc(h[1])}</span><span class="rk-bar"><i style="width:${h[5][st] * 10}%"></i></span><b>${h[5][st]}</b><small>${esc(st === 1 ? h[7] : st === 0 ? h[6] : h[8])}</small></li>`).join("")}</ol>
+        <p><a class="btn" href="compare.html#${rated.slice(0, 4).map(h => h[0]).join(",")}">🥊 Compare the top ${Math.min(4, rated.length)} side by side</a></p>` : "") +
+      `<h3>Everyone with this power</h3><div class="grid">${chars.map(([k, x]) => MA.card(k, x)).join("")}</div>`;
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("#pwq").addEventListener("input", e => list(e.target.value));
+  $("#pwlist").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.p; };
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  list(); CB.ready.then(() => show(location.hash.slice(1)));
+})();
+</script>
+<script src="chat.js" data-site="World Comic Book Atlas" data-repo="enzo-bet/world-comic-book-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="comic" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
